@@ -1,6 +1,8 @@
 add_library(
     monray
     ${CMAKE_CURRENT_SOURCE_DIR}/features/tuple.cc
+    ${CMAKE_CURRENT_SOURCE_DIR}/features/color.cc
+    ${CMAKE_CURRENT_SOURCE_DIR}/features/canvas.cc
 )
 
 target_include_directories(

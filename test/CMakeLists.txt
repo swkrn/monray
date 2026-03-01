@@ -12,6 +12,8 @@ enable_testing()
 add_executable(
     test
     ${CMAKE_CURRENT_SOURCE_DIR}/features/tuple_test.cc
+    ${CMAKE_CURRENT_SOURCE_DIR}/features/color_test.cc
+    ${CMAKE_CURRENT_SOURCE_DIR}/features/canvas_test.cc
 )
 target_link_libraries(
     test
