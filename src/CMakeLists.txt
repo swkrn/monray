@@ -3,6 +3,7 @@ add_library(
     ${CMAKE_CURRENT_SOURCE_DIR}/features/tuple.cc
     ${CMAKE_CURRENT_SOURCE_DIR}/features/color.cc
     ${CMAKE_CURRENT_SOURCE_DIR}/features/canvas.cc
+    ${CMAKE_CURRENT_SOURCE_DIR}/features/matrix.cc
 )
 
 target_include_directories(
