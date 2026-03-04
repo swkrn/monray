@@ -1,55 +1,34 @@
 #include "canvas.hh"
+#include "matrix.hh"
+#include "transform.hh"
 #include "tuple.hh"
 
+#include <cstdio>
 #include <string>
 #include <fstream>
 
-struct Projectile
-{
-    Tuple position;
-    Tuple velocity;
-};
-
-struct Environment
-{
-    Tuple gravity;
-    Tuple wind;
-};
-
-Projectile tick(Projectile proj, Environment env)
-{
-    Tuple pos = proj.position + proj.velocity;
-    Tuple v = proj.velocity + env.gravity + env.wind;
-    return Projectile{pos, v};
-}
 
 int main()
 {
-    Projectile proj = {
-        Tuple::point(0, 1, 0),
-        Tuple::vector(1, 1.8, 0).normalize() * 11.25,
-    };
+    Canvas canvas{100, 100};
 
-    const Environment env = {
-        Tuple::vector(0, -0.1, 0),
-        Tuple::vector(-0.01, 0, 0),
-    };
+    Tuple p = Tuple::point(0, 0, 1);
 
-    Canvas canvas{900, 550};
-
-    while (proj.position.y > 0)
+    for (int i = 0; i < 12; ++i)
     {
-        proj = tick(proj, env);
+        Tuple draw_point =
+            Transform::translation(50, 0, 50) *
+            Transform::scaling(30, 30, 30) *
+            p;
 
         canvas.write_pixel(
-            (int)proj.position.x,
-            canvas.get_height() - (int)proj.position.y,
-            Color{1, 0, 0}
+            static_cast<int>(draw_point.x),
+            static_cast<int>(draw_point.z),
+            Color{0, 1, 0}
         );
+        printf("draw_point: x: %.2f, y: %.2f\n", draw_point.x, draw_point.z);
 
-        printf(
-            "Position: (%.2f, %.2f, %.2f)\n",
-            proj.position.x, proj.position.y, proj.position.z);
+        p = Transform::rotation_y(2 * M_PI / 12) * p;
     }
 
     const std::string ppm = canvas.to_ppm();

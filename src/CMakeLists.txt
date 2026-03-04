@@ -4,6 +4,7 @@ add_library(
     ${CMAKE_CURRENT_SOURCE_DIR}/features/color.cc
     ${CMAKE_CURRENT_SOURCE_DIR}/features/canvas.cc
     ${CMAKE_CURRENT_SOURCE_DIR}/features/matrix.cc
+    ${CMAKE_CURRENT_SOURCE_DIR}/features/transform.cc
 )
 
 target_include_directories(
