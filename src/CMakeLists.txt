@@ -5,12 +5,16 @@ add_library(
     ${CMAKE_CURRENT_SOURCE_DIR}/features/canvas.cc
     ${CMAKE_CURRENT_SOURCE_DIR}/features/matrix.cc
     ${CMAKE_CURRENT_SOURCE_DIR}/features/transform.cc
+    ${CMAKE_CURRENT_SOURCE_DIR}/features/ray.cc
+    ${CMAKE_CURRENT_SOURCE_DIR}/features/intersection.cc
+    ${CMAKE_CURRENT_SOURCE_DIR}/features/objects/sphere.cc
 )
 
 target_include_directories(
     monray
     PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/features
+    ${CMAKE_CURRENT_SOURCE_DIR}/features/objects
     ${CMAKE_CURRENT_SOURCE_DIR}/utils
 )
 
