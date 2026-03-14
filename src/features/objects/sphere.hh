@@ -15,6 +15,7 @@ public:
     Sphere();
 
     std::vector<Intersection> intersect(const Ray &ray) const override;
+    Tuple normal_at(const Tuple &world_point) const override;
 
     bool operator==(const Object &other) const override;
 };

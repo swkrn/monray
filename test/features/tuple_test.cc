@@ -269,3 +269,21 @@ TEST(TupleTest, Cross_Test2)
 
     EXPECT_EQ(b_cross_a, Tuple::vector(1, -2, 1));
 }
+
+TEST(TupleTest, ReflectingVectorApproachingAt45Degree)
+{
+    const Tuple v = Tuple::vector(1, -1, 0);
+    const Tuple n = Tuple::vector(0, 1, 0);
+    const Tuple r = v.reflect(n);
+
+    EXPECT_EQ(r, Tuple::vector(1, 1, 0));
+}
+
+TEST(TupleTest, ReflectingVectorOffSlantedSurface)
+{
+    const Tuple v = Tuple::vector(0, -1, 0);
+    const Tuple n = Tuple::vector(sqrt(2)/2, sqrt(2)/2, 0);
+    const Tuple r = v.reflect(n);
+
+    EXPECT_EQ(r, Tuple::vector(1, 0, 0));
+}

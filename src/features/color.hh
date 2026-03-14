@@ -30,6 +30,11 @@ public:
     Color operator *(const float scale) const;
     Color operator *(const Color &other) const;
 
+    static inline Color black()
+    {
+        return Color{0, 0, 0};
+    }
+
 private:
     Tuple tuple;
 };

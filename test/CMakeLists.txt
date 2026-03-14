@@ -19,6 +19,8 @@ add_executable(
     ${CMAKE_CURRENT_SOURCE_DIR}/features/ray_test.cc
     ${CMAKE_CURRENT_SOURCE_DIR}/features/intersection_test.cc
     ${CMAKE_CURRENT_SOURCE_DIR}/features/objects/sphere_test.cc
+    ${CMAKE_CURRENT_SOURCE_DIR}/features/light_test.cc
+    ${CMAKE_CURRENT_SOURCE_DIR}/features/material_test.cc
 )
 target_link_libraries(
     test

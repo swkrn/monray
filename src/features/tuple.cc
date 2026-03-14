@@ -80,12 +80,12 @@ Tuple Tuple::operator /(const float divider) const
     };
 }
 
-float Tuple::magnitude()
+float Tuple::magnitude() const
 {
     return sqrtf(x*x + y*y + z*z + w*w);
 }
 
-Tuple Tuple::normalize()
+Tuple Tuple::normalize() const
 {
     const float mag = magnitude();
     return Tuple{
@@ -111,4 +111,9 @@ Tuple Tuple::cross(const Tuple &other) const
         z * other.x - x * other.z,
         x * other.y - y * other.x
     );
+}
+
+Tuple Tuple::reflect(const Tuple normal) const
+{
+    return (*this) - normal * 2 * this->dot(normal);
 }

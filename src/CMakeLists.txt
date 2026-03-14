@@ -7,7 +7,10 @@ add_library(
     ${CMAKE_CURRENT_SOURCE_DIR}/features/transform.cc
     ${CMAKE_CURRENT_SOURCE_DIR}/features/ray.cc
     ${CMAKE_CURRENT_SOURCE_DIR}/features/intersection.cc
+    ${CMAKE_CURRENT_SOURCE_DIR}/features/objects/object.cc
     ${CMAKE_CURRENT_SOURCE_DIR}/features/objects/sphere.cc
+    ${CMAKE_CURRENT_SOURCE_DIR}/features/light.cc
+    ${CMAKE_CURRENT_SOURCE_DIR}/features/material.cc
 )
 
 target_include_directories(

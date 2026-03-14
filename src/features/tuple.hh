@@ -36,9 +36,11 @@ public:
     Tuple operator *(const float scale) const;
     Tuple operator /(const float divider) const;
 
-    float magnitude();
-    Tuple normalize();
+    float magnitude() const;
+    Tuple normalize() const;
 
     float dot(const Tuple &other) const;
     Tuple cross(const Tuple &other) const;
+
+    Tuple reflect(const Tuple normal) const;
 };

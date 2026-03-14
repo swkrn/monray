@@ -1,6 +1,8 @@
 #include "sphere.hh"
 #include "intersection.hh"
 #include "matrix.hh"
+#include "object.hh"
+#include "tuple.hh"
 
 #include <cmath>
 
@@ -31,6 +33,15 @@ std::vector<Intersection> Sphere::intersect(const Ray &ray) const
         Intersection{t1, *this},
         Intersection{t2, *this}
     };
+}
+
+Tuple Sphere::normal_at(const Tuple &world_point) const
+{
+    const Tuple object_point = transform.inverse() * world_point;
+    const Tuple object_normal = object_point - Tuple::point(0, 0, 0);
+    Tuple world_normal = transform.inverse().transpose() * object_normal;
+    world_normal.w = 0;
+    return world_normal.normalize();
 }
 
 bool Sphere::operator ==(const Object &other) const
