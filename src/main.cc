@@ -1,34 +1,54 @@
 #include "canvas.hh"
-#include "matrix.hh"
-#include "transform.hh"
+#include "color.hh"
+#include "intersection.hh"
+#include "ray.hh"
+#include "sphere.hh"
 #include "tuple.hh"
 
-#include <cstdio>
 #include <string>
 #include <fstream>
 
 
 int main()
 {
-    Canvas canvas{100, 100};
+    const Tuple ray_origin = Tuple::point(0, 0, -5);
 
-    Tuple p = Tuple::point(0, 0, 1);
+    const int wall_z = 10;
+    const int wall_size = 7;
 
-    for (int i = 0; i < 12; ++i)
+    const int canvas_pixels = 100;
+
+    const float pixel_size = (float)wall_size / canvas_pixels;
+
+    const float half = (float)wall_size / 2;
+
+    auto canvas = Canvas{canvas_pixels, canvas_pixels};
+    auto color = Color{0, 1, 0};
+    auto shape = Sphere{};
+
+    for (int y = 0; y < canvas_pixels; ++y)
     {
-        Tuple draw_point =
-            Transform::translation(50, 0, 50) *
-            Transform::scaling(30, 30, 30) *
-            p;
+        const float world_y = half - pixel_size * y;
 
-        canvas.write_pixel(
-            static_cast<int>(draw_point.x),
-            static_cast<int>(draw_point.z),
-            Color{0, 1, 0}
-        );
-        printf("draw_point: x: %.2f, y: %.2f\n", draw_point.x, draw_point.z);
+        for (int x = 0; x < canvas_pixels; ++x)
+        {
+            const float world_x = -half + pixel_size * x;
+            const Tuple position = Tuple::point(world_x, world_y, wall_z);
+            const Ray r = {
+                ray_origin,
+                position - ray_origin,
+            };
+            const auto xs = shape.intersect(r);
 
-        p = Transform::rotation_y(2 * M_PI / 12) * p;
+            if (Intersection::hit(xs).has_value())
+            {
+                    canvas.write_pixel(
+                        static_cast<int>(x),
+                        static_cast<int>(y),
+                        color
+                    );
+            }
+        }
     }
 
     const std::string ppm = canvas.to_ppm();

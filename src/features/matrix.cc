@@ -90,7 +90,7 @@ Tuple Matrix4x4::operator *(const Tuple &tuple) const
     return out;
 }
 
-Matrix4x4 Matrix4x4::transpose()
+Matrix4x4 Matrix4x4::transpose() const
 {
     return Matrix4x4{
         matrix[0][0], matrix[1][0], matrix[2][0], matrix[3][0],
@@ -100,7 +100,7 @@ Matrix4x4 Matrix4x4::transpose()
     };
 }
 
-Matrix3x3 Matrix4x4::submatrix(int row, int col)
+Matrix3x3 Matrix4x4::submatrix(int row, int col) const
 {
     Matrix3x3 sub_mat = {};
     int sub_r = 0;
@@ -127,17 +127,17 @@ Matrix3x3 Matrix4x4::submatrix(int row, int col)
     return sub_mat;
 }
 
-float Matrix4x4::minor(int row, int col)
+float Matrix4x4::minor(int row, int col) const
 {
     return submatrix(row, col).det();
 }
 
-float Matrix4x4::cofactor(int row, int col)
+float Matrix4x4::cofactor(int row, int col) const
 {
     return (((row + col) % 2 == 0) ? 1: -1) * minor(row, col);
 }
 
-float Matrix4x4::det()
+float Matrix4x4::det() const
 {
     float det = 0;
     for (int i = 0; i < N; ++i)
@@ -147,12 +147,12 @@ float Matrix4x4::det()
     return det;
 }
 
-bool Matrix4x4::is_invertible()
+bool Matrix4x4::is_invertible() const
 {
     return det() != 0;
 }
 
-Matrix4x4 Matrix4x4::inverse()
+Matrix4x4 Matrix4x4::inverse() const
 {
     Matrix4x4 inverse_m = {};
     const float det_ = det();

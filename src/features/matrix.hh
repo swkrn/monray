@@ -34,14 +34,14 @@ public:
     Matrix4x4 operator *(const Matrix4x4 &other) const;
     Tuple operator *(const Tuple &other) const;
 
-    Matrix4x4 transpose();
-    Matrix3x3 submatrix(int row, int col);
-    float minor(int row, int col);
-    float cofactor(int row, int col);
-    float det();
+    Matrix4x4 transpose() const;
+    Matrix3x3 submatrix(int row, int col) const;
+    float minor(int row, int col) const;
+    float cofactor(int row, int col) const;
+    float det() const;
 
-    bool is_invertible();
-    Matrix4x4 inverse();
+    bool is_invertible() const;
+    Matrix4x4 inverse() const;
 
 private:
     static const int N = 4;

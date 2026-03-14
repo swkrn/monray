@@ -12,9 +12,9 @@ public:
 
     Intersection(float t, const Object &object);
 
-    static std::optional<Intersection>  hit(std::vector<Intersection> xs)
+    static std::optional<Intersection> hit(const std::vector<Intersection> &xs)
     {
-        std::optional<Intersection> hit;
+        std::optional<Intersection> hit = std::nullopt;
         for (const auto &i : xs)
         {
             if (i.t > 0 && (!hit.has_value() || i.t < hit->t))

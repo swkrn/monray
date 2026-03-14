@@ -1,27 +1,31 @@
 #include "sphere.hh"
 #include "intersection.hh"
+#include "matrix.hh"
 
 #include <cmath>
 
-Sphere::Sphere() {}
+Sphere::Sphere()
+    : transform{Matrix4x4::identity()} {}
 
 std::vector<Intersection> Sphere::intersect(const Ray &ray) const
 {
-    Tuple sphere_to_ray = ray.origin - Tuple::point(0, 0, 0);
+    const Ray ray2 = ray.transform(transform.inverse());
 
-    float a = ray.direction.dot(ray.direction);
-    float b = 2 * ray.direction.dot(sphere_to_ray);
-    float c = sphere_to_ray.dot(sphere_to_ray) - 1;
+    const Tuple sphere_to_ray = ray2.origin - Tuple::point(0, 0, 0);
 
-    float discriminant = (b * b) - (4 * a * c);
+    const float a = ray2.direction.dot(ray2.direction);
+    const float b = 2 * ray2.direction.dot(sphere_to_ray);
+    const float c = sphere_to_ray.dot(sphere_to_ray) - 1;
+
+    const float discriminant = (b * b) - (4 * a * c);
 
     if (discriminant < 0)
     {
         return {};
     }
 
-    float t1 = ((-b - sqrt(discriminant)) / (2 * a));
-    float t2 = ((-b + sqrt(discriminant)) / (2 * a));
+    const float t1 = ((-b - sqrt(discriminant)) / (2 * a));
+    const float t2 = ((-b + sqrt(discriminant)) / (2 * a));
 
     return std::vector{
         Intersection{t1, *this},
