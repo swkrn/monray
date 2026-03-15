@@ -7,7 +7,7 @@
 Canvas::Canvas(size_t width, size_t height)
     : width{width},
         height{height},
-        pixels{width * height, Color{0, 0, 0}} {}
+        pixels{width * height, Color::black()} {}
 
 void Canvas::write_pixel(int x, int y, Color color)
 {

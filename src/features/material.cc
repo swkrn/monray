@@ -32,12 +32,7 @@ Color Material::lighting(
     // light vector and the normal vector. A negative number mean the
     // light is on the other side of the surface
     const float light_dot_normal = lightv.dot(normalv);
-    if (light_dot_normal < 0)
-    {
-        diffuse = Color::black();
-        specular = Color::black();
-    }
-    else
+    if (light_dot_normal >= 0)
     {
         // compute the diffuse contribution
         diffuse = effictive_color * this->diffuse * light_dot_normal;
@@ -49,11 +44,7 @@ Color Material::lighting(
         const Tuple reflectv = (-lightv).reflect(normalv);
         const float reflect_dot_eye = reflectv.dot(eyev);
 
-        if (reflect_dot_eye <= 0)
-        {
-            specular = Color::black();
-        }
-        else
+        if (reflect_dot_eye > 0)
         {
             // compute the specular contribution
             const float factor = pow(reflect_dot_eye, this->shininess);
