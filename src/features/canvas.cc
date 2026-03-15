@@ -2,24 +2,25 @@
 #include "color.hh"
 
 #include <algorithm>
+#include <cstddef>
 #include <string>
 
-Canvas::Canvas(size_t width, size_t height)
+Canvas::Canvas(int width, int height)
     : width{width},
         height{height},
-        pixels{width * height, Color::black()} {}
+        pixels{static_cast<std::size_t>(width * height), Color::black()} {}
 
 void Canvas::write_pixel(int x, int y, Color color)
 {
     pixels[index_at(x, y)] = color;
 }
 
-Color Canvas::pixel_at(int x, int y)
+Color Canvas::pixel_at(int x, int y) const
 {
     return pixels[index_at(x, y)];
 }
 
-std::string Canvas::to_ppm()
+std::string Canvas::to_ppm() const
 {
     std::string ppm = "";
 

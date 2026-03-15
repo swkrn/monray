@@ -11,6 +11,8 @@ add_library(
     ${CMAKE_CURRENT_SOURCE_DIR}/features/objects/sphere.cc
     ${CMAKE_CURRENT_SOURCE_DIR}/features/light.cc
     ${CMAKE_CURRENT_SOURCE_DIR}/features/material.cc
+    ${CMAKE_CURRENT_SOURCE_DIR}/features/world.cc
+    ${CMAKE_CURRENT_SOURCE_DIR}/features/camera.cc
 )
 
 target_include_directories(

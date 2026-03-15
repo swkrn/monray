@@ -14,6 +14,8 @@ public:
 
     Object();
 
+    virtual ~Object() = default;
+
     virtual std::vector<Intersection> intersect(const Ray &ray) const = 0;
     virtual Tuple normal_at(const Tuple &world_point) const = 0;
 

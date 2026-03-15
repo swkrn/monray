@@ -2,7 +2,9 @@
 #include <vector>
 
 #include "intersection.hh"
+#include "ray.hh"
 #include "sphere.hh"
+#include "tuple.hh"
 
 TEST(IntersectionTest, Create)
 {
@@ -61,4 +63,59 @@ TEST(IntersectionTest, Hit_MustLowestNonnegative)
 
     auto i = Intersection::hit(xs);
     ASSERT_EQ(i, i4);
+}
+
+
+TEST(IntersectionTest, PrecomputingStateOfIntersection)
+{
+    const auto r = Ray{
+        Tuple::point(0, 0, -5),
+        Tuple::vector(0, 0, 1),
+    };
+
+    const auto shape = Sphere{};
+    const auto i = Intersection{4, shape};
+
+    const auto comps = i.prepare_computation(r);
+
+    EXPECT_EQ(comps.object.get(), i.object.get());
+    EXPECT_EQ(comps.point, Tuple::point(0, 0, -1));
+    EXPECT_EQ(comps.eyev, Tuple::vector(0, 0, -1));
+    EXPECT_EQ(comps.normalv, Tuple::vector(0, 0, -1));
+}
+
+
+TEST(IntersectionTest, Hit_IntersectionOccur_Outside)
+{
+    const auto r = Ray{
+        Tuple::point(0, 0, -5),
+        Tuple::vector(0, 0, 1),
+    };
+
+    const auto shape = Sphere{};
+    const auto i = Intersection{4, shape};
+
+    const auto comps = i.prepare_computation(r);
+
+    EXPECT_EQ(comps.inside, false);
+}
+
+TEST(IntersectionTest, Hit_IntersectionOccur_inside)
+{
+    const auto r = Ray{
+        Tuple::point(0, 0, 0),
+        Tuple::vector(0, 0, 1),
+    };
+
+    const auto shape = Sphere{};
+    const auto i = Intersection{1, shape};
+
+    const auto comps = i.prepare_computation(r);
+
+    EXPECT_EQ(comps.point, Tuple::point(0, 0, 1));
+    EXPECT_EQ(comps.eyev, Tuple::vector(0, 0, -1));
+    EXPECT_EQ(comps.inside, true);
+
+    // normal would have been (0, 0, 1), but is inverted!
+    EXPECT_EQ(comps.normalv, Tuple::vector(0, 0, -1));
 }

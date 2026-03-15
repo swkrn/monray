@@ -49,6 +49,6 @@ bool Sphere::operator ==(const Object &other) const
     const Sphere *s = dynamic_cast<const Sphere*>(&other);
     if (!s) return false;
 
-    // TODO: add equal check
-    return true;
+    return transform == s->transform &&
+        material == s->material;
 }

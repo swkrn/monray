@@ -21,6 +21,8 @@ add_executable(
     ${CMAKE_CURRENT_SOURCE_DIR}/features/objects/sphere_test.cc
     ${CMAKE_CURRENT_SOURCE_DIR}/features/light_test.cc
     ${CMAKE_CURRENT_SOURCE_DIR}/features/material_test.cc
+    ${CMAKE_CURRENT_SOURCE_DIR}/features/world_test.cc
+    ${CMAKE_CURRENT_SOURCE_DIR}/features/camera_test.cc
 )
 target_link_libraries(
     test

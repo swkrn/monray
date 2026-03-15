@@ -3,6 +3,7 @@
 #include <vector>
 #include <cmath>
 
+#include "color.hh"
 #include "intersection.hh"
 #include "material.hh"
 #include "matrix.hh"
@@ -215,4 +216,22 @@ TEST(SphereTest, AssignedMaterial)
     s.material = m;
 
     EXPECT_EQ(s.material, m);
+}
+
+TEST(SphereTest, Eq)
+{
+    const auto s1 = Sphere{};
+    const auto s2 = Sphere{};
+
+    EXPECT_EQ(s1, s2);
+}
+
+TEST(SphereTest, NotEq)
+{
+    const auto s1 = Sphere{};
+
+    auto s2 = Sphere{};
+    s2.material.color = Color{0.5, 0.5, 0.5};
+
+    EXPECT_FALSE(s1 == s2);
 }

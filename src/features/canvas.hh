@@ -8,30 +8,30 @@
 class Canvas
 {
 public:
-    Canvas(size_t width, size_t height);
+    Canvas(int width, int height);
 
-    inline size_t get_width() const
+    inline int get_width() const
     {
         return width;
     }
 
-    inline size_t get_height() const
+    inline int get_height() const
     {
         return height;
     }
 
     void write_pixel(int x, int y, Color color);
-    Color pixel_at(int x, int y);
+    Color pixel_at(int x, int y) const;
 
-    std::string to_ppm();
+    std::string to_ppm() const;
 
 private:
-    size_t width;
-    size_t height;
+    int width;
+    int height;
 
     std::vector<Color> pixels;
 
-    inline int index_at(int x, int y)
+    inline int index_at(int x, int y) const
     {
         return (y * width) + x;
     }

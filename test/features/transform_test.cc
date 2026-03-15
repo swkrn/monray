@@ -204,3 +204,41 @@ TEST(TransformTest, ChainedTransforamtionsMustBeAppliedInReverseOrder)
 
     ASSERT_EQ(T * p, Tuple::point(15, 0, 7));
 }
+
+TEST(TransformTest, ViewTransform_DefaultOrientation)
+{
+    const Tuple from = Tuple::point(0, 0, 0);
+    const Tuple to = Tuple::point(0, 0, -1);
+    const Tuple up = Tuple::vector(0, 1, 0);
+
+    const Matrix4x4 t = Transform::view_transform(from, to, up);
+    ASSERT_EQ(t, Matrix4x4::identity());
+}
+
+TEST(TransformTest, ViewTransform_ViewTransformationMovesWorld)
+{
+    const Tuple from = Tuple::point(0, 0, 8);
+    const Tuple to = Tuple::point(0, 0, 0);
+    const Tuple up = Tuple::vector(0, 1, 0);
+
+    const Matrix4x4 t = Transform::view_transform(from, to, up);
+    ASSERT_EQ(t, Transform::translation(0, 0, -8));
+}
+
+TEST(TransformTest, ViewTransform_ArbitraryViewTransformation)
+{
+    const Tuple from = Tuple::point(1, 3, 2);
+    const Tuple to = Tuple::point(4, -2, 8);
+    const Tuple up = Tuple::vector(1, 1, 0);
+
+    const Matrix4x4 t = Transform::view_transform(from, to, up);
+    ASSERT_EQ(
+        t,
+        Matrix4x4(
+            -0.50709,  0.50709,  0.67612, -2.36643,
+             0.76772,  0.60609,  0.12122, -2.82843,
+            -0.35857,  0.59761, -0.71714,  0.00000,
+             0.00000,  0.00000,  0.00000,  1.00000
+        )
+    );
+}

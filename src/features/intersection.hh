@@ -1,8 +1,22 @@
 #pragma once
 
+#include "tuple.hh"
+#include "ray.hh"
+
+#include <functional>
 #include <optional>
 #include <vector>
 class Object;
+
+struct Computation
+{
+    float t;
+    std::reference_wrapper<const Object> object;
+    Tuple point;
+    Tuple eyev;
+    Tuple normalv;
+    bool inside;
+};
 
 class Intersection
 {
@@ -23,8 +37,7 @@ public:
         return hit;
     }
 
-    Intersection(const Intersection&) = default;
-    Intersection& operator =(const Intersection&) = default;
-
     bool operator ==(const Intersection &other) const;
+
+    Computation prepare_computation(const Ray &ray) const;
 };

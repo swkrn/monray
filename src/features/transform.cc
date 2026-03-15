@@ -68,4 +68,25 @@ namespace Transform
                  0,      0,      0,      1,
         };
     }
+
+    Matrix4x4 view_transform(
+        const Tuple &from,
+        const Tuple &to,
+        const Tuple &up
+    )
+    {
+        const Tuple forward = (to - from).normalize();
+        const Tuple upn = up.normalize();
+        const Tuple left = forward.cross(upn);
+        const Tuple true_up = left.cross(forward);
+
+        const auto orientation = Matrix4x4{
+                left.x,     left.y,     left.z,     0,
+             true_up.x,  true_up.y,  true_up.z,     0,
+            -forward.x, -forward.y, -forward.z,     0,
+                     0,          0,          0,     1,
+        };
+
+        return orientation * translation(-from.x, -from.y, -from.z);
+    }
 }

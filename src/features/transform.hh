@@ -16,4 +16,10 @@ namespace Transform
         float y_to_x, float y_to_z,
         float z_to_x, float z_to_y
     );
+
+    Matrix4x4 view_transform(
+        const Tuple &from,
+        const Tuple &to,
+        const Tuple &up
+    );
 }

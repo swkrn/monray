@@ -1,11 +1,14 @@
+#include "camera.hh"
 #include "canvas.hh"
 #include "color.hh"
-#include "intersection.hh"
 #include "light.hh"
-#include "ray.hh"
+#include "material.hh"
 #include "sphere.hh"
+#include "transform.hh"
 #include "tuple.hh"
+#include "world.hh"
 
+#include <memory>
 #include <optional>
 #include <string>
 #include <fstream>
@@ -13,54 +16,75 @@
 
 int main()
 {
-    const Tuple ray_origin = Tuple::point(0, 0, -5);
+    auto floor = Sphere{};
+    floor.transform = Transform::scaling(10, 0.01, 10);
+    floor.material = Material{};
+    floor.material.color = Color{1, 0.9, 0.9};
+    floor.material.specular = 0;
 
-    const int wall_z = 10;
-    const int wall_size = 7;
+    auto left_wall = Sphere{};
+    left_wall.transform =
+        Transform::translation(0, 0, 5) *
+        Transform::rotation_y(-M_PI_4) *
+        Transform::rotation_x(M_PI_2) *
+        Transform::scaling(10, 0.01, 10);
+    left_wall.material = floor.material;
 
-    const int canvas_pixels = 1000;
+    auto right_wall = Sphere{};
+    right_wall.transform =
+        Transform::translation(0, 0, 5) *
+        Transform::rotation_y(M_PI_4) *
+        Transform::rotation_x(M_PI_2) *
+        Transform::scaling(10, 0.01, 10);
+    right_wall.material = floor.material;
 
-    const float pixel_size = (float)wall_size / canvas_pixels;
+    auto middle = Sphere{};
+    middle.transform = Transform::translation(-0.5, 1, 0.5);
+    middle.material = Material{};
+    middle.material.color = Color{0.1, 1, 0.5};
+    middle.material.diffuse = 0.7;
+    middle.material.specular = 0.3;
 
-    const float half = (float)wall_size / 2;
+    auto right = Sphere{};
+    right.transform =
+        Transform::translation(1.5, 0.5, -0.5) *
+        Transform::scaling(0.5, 0.5, 0.5);
+    right.material = Material{};
+    right.material.color = Color{0.5, 1, 0.1};
+    right.material.diffuse = 0.7;
+    right.material.specular = 0.3;
 
-    auto canvas = Canvas{canvas_pixels, canvas_pixels};
+    auto left = Sphere{};
+    left.transform =
+        Transform::translation(-1.5, 0.33, -0.75) *
+        Transform::scaling(0.33, 0.33, 0.33);
+    left.material = Material{};
+    left.material.color = Color{1, 0.8, 0.1};
+    left.material.diffuse = 0.7;
+    left.material.specular = 0.3;
 
-    auto sphere = Sphere{};
-    sphere.material.color = Color{1, 0.2 ,1};
+    auto world = World{};
+    world.light_source = Light{
+        Tuple::point(-10, 10, -10),
+        Color{1, 1, 1},
+    };
 
-    const Tuple light_position = Tuple::point(-10, 10, -10);
-    const Color light_color = Color{1, 1, 1};
+    world.objects.push_back(std::make_unique<Sphere>(floor));
+    world.objects.push_back(std::make_unique<Sphere>(left_wall));
+    world.objects.push_back(std::make_unique<Sphere>(right_wall));
 
-    const Light light = Light{light_position, light_color};
+    world.objects.push_back(std::make_unique<Sphere>(middle));
+    world.objects.push_back(std::make_unique<Sphere>(left));
+    world.objects.push_back(std::make_unique<Sphere>(right));
 
-    for (int y = 0; y < canvas_pixels; ++y)
-    {
-        const float world_y = half - pixel_size * y;
+    auto camera = Camera{2'560, 1'440, M_PI / 3};
+    camera.transform = Transform::view_transform(
+        Tuple::point(0, 1.5, -5),
+        Tuple::point(0, 1, 0),
+        Tuple::vector(0, 1, 0)
+    );
 
-        for (int x = 0; x < canvas_pixels; ++x)
-        {
-            const float world_x = -half + pixel_size * x;
-            const Tuple position = Tuple::point(world_x, world_y, wall_z);
-            const Ray ray = {
-                ray_origin,
-                (position - ray_origin).normalize(),
-            };
-            const auto xs = sphere.intersect(ray);
-            const std::optional<Intersection> hit = Intersection::hit(xs);
-            if (hit.has_value())
-            {
-                auto point = ray.position(hit->t);
-                auto normal = hit->object.get().normal_at(point);
-                auto eye = -ray.direction;
-
-                const auto color = hit->object.get().material
-                    .lighting(light, point, eye, normal);
-
-                canvas.write_pixel(x, y, color);
-            }
-        }
-    }
+    const Canvas canvas = camera.render(world);
 
     const std::string ppm = canvas.to_ppm();
     std::ofstream("plot.ppm") << ppm;
