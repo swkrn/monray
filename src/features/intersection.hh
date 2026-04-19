@@ -16,6 +16,8 @@ struct Computation
     Tuple eyev;
     Tuple normalv;
     bool inside;
+    bool in_shadow;
+    Tuple over_point;
 };
 
 class Intersection

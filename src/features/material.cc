@@ -14,7 +14,8 @@ Color Material::lighting(
     const Light &light,
     const Tuple &point,
     const Tuple &eyev,
-    const Tuple &normalv) const
+    const Tuple &normalv,
+    const bool in_shadow) const
 {
     // combine the surface color with the light's color/intensity
     const Color effictive_color = this->color * light.intensity;
@@ -32,7 +33,7 @@ Color Material::lighting(
     // light vector and the normal vector. A negative number mean the
     // light is on the other side of the surface
     const float light_dot_normal = lightv.dot(normalv);
-    if (light_dot_normal >= 0)
+    if (light_dot_normal >= 0 && !in_shadow)
     {
         // compute the diffuse contribution
         diffuse = effictive_color * this->diffuse * light_dot_normal;

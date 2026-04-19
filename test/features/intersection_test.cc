@@ -1,9 +1,11 @@
 #include <gtest/gtest.h>
 #include <vector>
 
+#include "compare.hh"
 #include "intersection.hh"
 #include "ray.hh"
 #include "sphere.hh"
+#include "transform.hh"
 #include "tuple.hh"
 
 TEST(IntersectionTest, Create)
@@ -118,4 +120,21 @@ TEST(IntersectionTest, Hit_IntersectionOccur_inside)
 
     // normal would have been (0, 0, 1), but is inverted!
     EXPECT_EQ(comps.normalv, Tuple::vector(0, 0, -1));
+}
+
+TEST(IntersectionTest, Hit_HitShouldOffsetPoint)
+{
+    const auto r = Ray{
+        Tuple::point(0, 0, -5),
+        Tuple::vector(0, 0, 1),
+    };
+
+    auto shape = Sphere{};
+    shape.transform = Transform::translation(0, 0, 1);
+
+    const auto i = Intersection{5, shape};
+    const auto comps = i.prepare_computation(r);
+
+    EXPECT_TRUE(comps.over_point.z < -EPSILON / 2);
+    EXPECT_TRUE(comps.point.z > comps.over_point.z);
 }

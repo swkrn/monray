@@ -2,11 +2,13 @@
 #include "intersection.hh"
 #include "object.hh"
 #include "ray.hh"
+#include "sphere.hh"
+#include "transform.hh"
 #include "tuple.hh"
 #include "world.hh"
 #include "light.hh"
+#include "color.hh"
 
-#include <cstdio>
 #include <gtest/gtest.h>
 #include <memory>
 #include <vector>
@@ -131,4 +133,76 @@ TEST(WorldTest, Color_IntersectionBehindRay)
     const Color c = w.color_at(r);
 
     ASSERT_EQ(c, inner->material.color);
+}
+
+TEST(WorldTest, Shadow_NoShadow_NothingIsCollinearWithPointAndLight)
+{
+    const auto w = World::create_default();
+    const auto p = Tuple::point(0, 10, 0);
+
+    ASSERT_EQ(
+        w.is_shadowed(p),
+        false
+    );
+}
+
+TEST(WorldTest, Shadow_Shadow_ObjectIsBetweenPointAndLight)
+{
+    const auto w = World::create_default();
+    const auto p = Tuple::point(10, -10, 10);
+
+    ASSERT_EQ(
+        w.is_shadowed(p),
+        true
+    );
+}
+
+TEST(WorldTest, Shadow_NoShadow_ObjectIsBehindLight)
+{
+    const auto w = World::create_default();
+    const auto p = Tuple::point(-20, 20, -20);
+
+    ASSERT_EQ(
+        w.is_shadowed(p),
+        false
+    );
+}
+
+TEST(WorldTest, Shadow_NoShadow_ObjectIsBehindPoint)
+{
+    const auto w = World::create_default();
+    const auto p = Tuple::point(-2, 2, -2);
+
+    ASSERT_EQ(
+        w.is_shadowed(p),
+        false
+    );
+}
+
+TEST(WorldTest, ShadeHitIsGivenIntersectionInShadow)
+{
+    auto w = World{};
+    w.light_source = Light{
+        Tuple::point(0, 0, -10),
+        Color{1, 1, 1}
+    };
+
+    const auto s1 = Sphere{};
+    w.objects.push_back(std::make_unique<Sphere>(s1));
+
+    auto s2 = Sphere{};
+    s2.transform = Transform::translation(0, 0, 10);
+    w.objects.push_back(std::make_unique<Sphere>(s2));
+
+    const auto ray = Ray{
+        Tuple::point(0, 0, 5),
+        Tuple::vector(0, 0, 1)
+    };
+
+    const auto i = Intersection{4, s2};
+
+    const auto comps = i.prepare_computation(ray);
+    const auto c = w.shade_hit(comps);
+
+    ASSERT_EQ(c, Color(0.1, 0.1, 0.1));
 }

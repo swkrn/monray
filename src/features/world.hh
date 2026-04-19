@@ -48,4 +48,5 @@ public:
     Color shade_hit(const Computation &comps) const;
 
     Color color_at(const Ray &ray) const;
+    bool is_shadowed(const Tuple &point) const;
 };

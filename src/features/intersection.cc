@@ -1,6 +1,7 @@
 #include "intersection.hh"
 
 #include "object.hh"
+#include "compare.hh"
 
 Intersection::Intersection(float t, const Object &object)
     : t{t}, object{object} {}
@@ -15,16 +16,23 @@ Computation Intersection::prepare_computation(const Ray &ray) const
     const Tuple point = ray.position(t);
 
     const Tuple eyev = -ray.direction;
-    const Tuple normalv = object.get().normal_at(point);
+    Tuple normalv = object.get().normal_at(point);
 
-    const bool inside = eyev.dot(normalv) < 0;
+    const bool inside = normalv.dot(eyev) < 0;
+    if (inside)
+    {
+        normalv = -normalv;
+    }
+
+    const Tuple over_point = point + normalv * EPSILON;
 
     return Computation{
         .t = this->t,
         .object = this->object,
         .point = point,
         .eyev = eyev,
-        .normalv = (inside) ? -normalv : normalv,
+        .normalv = normalv,
         .inside = inside,
+        .over_point = over_point,
     };
 }

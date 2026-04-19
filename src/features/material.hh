@@ -21,6 +21,7 @@ public:
         const Light &light,
         const Tuple &point,
         const Tuple &eyev,
-        const Tuple &normalv
+        const Tuple &normalv,
+        const bool in_shadow
     ) const;
 };

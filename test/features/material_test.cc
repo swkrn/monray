@@ -47,7 +47,7 @@ TEST(MaterialTest, Lighting_EyeBetweenLightAndSurface)
         Color{1, 1, 1},
     };
     const Color result = m.lighting(
-        light, position, eyev, normalv
+        light, position, eyev, normalv, false
     );
 
     ASSERT_EQ(result, Color(1.9, 1.9, 1.9));
@@ -66,7 +66,7 @@ TEST(MaterialTest, Lighting_EyeBetweenLightAndSurface_EyeOffset45Degree)
         Color{1, 1, 1},
     };
     const Color result = m.lighting(
-        light, position, eyev, normalv
+        light, position, eyev, normalv, false
     );
 
     ASSERT_EQ(result, Color(1.0, 1.0, 1.0));
@@ -85,7 +85,7 @@ TEST(MaterialTest, Lighting_EyeOppositeSurface_LightOffset45Degree)
         Color{1, 1, 1},
     };
     const Color result = m.lighting(
-        light, position, eyev, normalv
+        light, position, eyev, normalv, false
     );
 
     ASSERT_EQ(result, Color(0.7364, 0.7364, 0.7364));
@@ -104,7 +104,7 @@ TEST(MaterialTest, Lighting_EyeInPathOfReflectionVector)
         Color{1, 1, 1},
     };
     const Color result = m.lighting(
-        light, position, eyev, normalv
+        light, position, eyev, normalv, false
     );
 
     ASSERT_EQ(result, Color(1.6364, 1.6364, 1.6364));
@@ -123,7 +123,27 @@ TEST(MaterialTest, Lighting_LightBehindSurface)
         Color{1, 1, 1},
     };
     const Color result = m.lighting(
-        light, position, eyev, normalv
+        light, position, eyev, normalv, false
+    );
+
+    ASSERT_EQ(result, Color(0.1, 0.1, 0.1));
+}
+
+TEST(MaterialTest, Lighting_SurfaceInShadow)
+{
+    const Material m = Material{};
+    const Tuple position = Tuple::point(0, 0, 0);
+
+    const Tuple eyev = Tuple::vector(0, 0, -1);
+    const Tuple normalv = Tuple::vector(0, 0, -1);
+    const bool in_shadow = true;
+
+    const Light light = Light{
+        Tuple::point(0, 0, -10),
+        Color{1, 1, 1},
+    };
+    const Color result = m.lighting(
+        light, position, eyev, normalv, in_shadow
     );
 
     ASSERT_EQ(result, Color(0.1, 0.1, 0.1));
