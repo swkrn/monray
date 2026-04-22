@@ -6,17 +6,14 @@
 
 #include <cmath>
 
-Sphere::Sphere()
-    : transform{Matrix4x4::identity()} {}
+Sphere::Sphere() {}
 
-std::vector<Intersection> Sphere::intersect(const Ray &ray) const
+std::vector<Intersection> Sphere::local_intersect(const Ray &ray) const
 {
-    const Ray ray2 = ray.transform(transform.inverse());
+    const Tuple sphere_to_ray = ray.origin - Tuple::point(0, 0, 0);
 
-    const Tuple sphere_to_ray = ray2.origin - Tuple::point(0, 0, 0);
-
-    const float a = ray2.direction.dot(ray2.direction);
-    const float b = 2 * ray2.direction.dot(sphere_to_ray);
+    const float a = ray.direction.dot(ray.direction);
+    const float b = 2 * ray.direction.dot(sphere_to_ray);
     const float c = sphere_to_ray.dot(sphere_to_ray) - 1;
 
     const float discriminant = (b * b) - (4 * a * c);
@@ -35,13 +32,9 @@ std::vector<Intersection> Sphere::intersect(const Ray &ray) const
     };
 }
 
-Tuple Sphere::normal_at(const Tuple &world_point) const
+Tuple Sphere::local_normal_at(const Tuple &local_point) const
 {
-    const Tuple object_point = transform.inverse() * world_point;
-    const Tuple object_normal = object_point - Tuple::point(0, 0, 0);
-    Tuple world_normal = transform.inverse().transpose() * object_normal;
-    world_normal.w = 0;
-    return world_normal.normalize();
+    return local_point - Tuple::point(0, 0, 0);
 }
 
 bool Sphere::operator ==(const Object &other) const

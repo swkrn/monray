@@ -8,7 +8,9 @@ add_library(
     ${CMAKE_CURRENT_SOURCE_DIR}/features/ray.cc
     ${CMAKE_CURRENT_SOURCE_DIR}/features/intersection.cc
     ${CMAKE_CURRENT_SOURCE_DIR}/features/objects/object.cc
+    ${CMAKE_CURRENT_SOURCE_DIR}/features/objects/test_shape.cc
     ${CMAKE_CURRENT_SOURCE_DIR}/features/objects/sphere.cc
+    ${CMAKE_CURRENT_SOURCE_DIR}/features/objects/plane.cc
     ${CMAKE_CURRENT_SOURCE_DIR}/features/light.cc
     ${CMAKE_CURRENT_SOURCE_DIR}/features/material.cc
     ${CMAKE_CURRENT_SOURCE_DIR}/features/world.cc

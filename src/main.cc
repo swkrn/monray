@@ -7,6 +7,7 @@
 #include "transform.hh"
 #include "tuple.hh"
 #include "world.hh"
+#include "plane.hh"
 
 #include <memory>
 #include <optional>
@@ -16,27 +17,7 @@
 
 int main()
 {
-    auto floor = Sphere{};
-    floor.transform = Transform::scaling(10, 0.01, 10);
-    floor.material = Material{};
-    floor.material.color = Color{1, 0.9, 0.9};
-    floor.material.specular = 0;
-
-    auto left_wall = Sphere{};
-    left_wall.transform =
-        Transform::translation(0, 0, 5) *
-        Transform::rotation_y(-M_PI_4) *
-        Transform::rotation_x(M_PI_2) *
-        Transform::scaling(10, 0.01, 10);
-    left_wall.material = floor.material;
-
-    auto right_wall = Sphere{};
-    right_wall.transform =
-        Transform::translation(0, 0, 5) *
-        Transform::rotation_y(M_PI_4) *
-        Transform::rotation_x(M_PI_2) *
-        Transform::scaling(10, 0.01, 10);
-    right_wall.material = floor.material;
+    const auto floor = Plane{};
 
     auto middle = Sphere{};
     middle.transform = Transform::translation(-0.5, 1, 0.5);
@@ -69,9 +50,7 @@ int main()
         Color{1, 1, 1},
     };
 
-    world.objects.push_back(std::make_unique<Sphere>(floor));
-    world.objects.push_back(std::make_unique<Sphere>(left_wall));
-    world.objects.push_back(std::make_unique<Sphere>(right_wall));
+    world.objects.push_back(std::make_unique<Plane  >(floor));
 
     world.objects.push_back(std::make_unique<Sphere>(middle));
     world.objects.push_back(std::make_unique<Sphere>(left));
